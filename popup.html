@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 400px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+    }
+    
+    h1 {
+      font-size: 18px;
+      margin: 0 0 15px 0;
+      color: #1a1a1a;
+    }
+    
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+    
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 4px;
+      display: block;
+    }
+    
+    select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 13px;
+      background: white;
+    }
+    
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    button:hover {
+      background: #1557b0;
+    }
+    
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    
+    #status {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      display: none;
+    }
+    
+    #status.info {
+      background: #e3f2fd;
+      color: #1565c0;
+      border: 1px solid #90caf9;
+      display: block;
+    }
+    
+    #status.error {
+      background: #ffebee;
+      color: #c62828;
+      border: 1px solid #ef9a9a;
+      display: block;
+    }
+    
+    #status.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+      display: block;
+    }
+    
+    #summary {
+      margin-top: 15px;
+      padding: 15px;
+      background: #f5f5f5;
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.6;
+      max-height: 300px;
+      overflow-y: auto;
+      display: none;
+      white-space: pre-wrap;
+    }
+    
+    #summary.show {
+      display: block;
+    }
+    
+    .copy-btn {
+      margin-top: 10px;
+      background: #34a853;
+    }
+    
+    .copy-btn:hover {
+      background: #2d8e47;
+    }
+  </style>
+</head>
+<body>
+  <h1>📝 Blog Summarizer</h1>
+  
+  <div class="controls">
+    <div>
+      <label for="type">Summary Type</label>
+      <select id="type">
+        <option value="key-points">Key Points</option>
+        <option value="tldr">TL;DR</option>
+        <option value="teaser">Teaser</option>
+        <option value="headline">Headline</option>
+      </select>
+    </div>
+    
+    <div>
+      <label for="length">Length</label>
+      <select id="length">
+        <option value="short">Short</option>
+        <option value="medium" selected>Medium</option>
+        <option value="long">Long</option>
+      </select>
+    </div>
+    
+    <div>
+      <label for="format">Format</label>
+      <select id="format">
+        <option value="markdown" selected>Markdown</option>
+        <option value="plain-text">Plain Text</option>
+      </select>
+    </div>
+  </div>
+  
+  <button id="summarizeBtn">Summarize This Page</button>
+  
+  <div id="status"></div>
+  <div id="summary"></div>
+  <button id="copyBtn" class="copy-btn" style="display: none;">Copy Summary</button>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
